@@ -1,6 +1,7 @@
 <script lang="ts">
     import { setContext, type Snippet } from 'svelte';
     import LangSelector from '#lib/LangSelector.svelte';
+    import LigCornerBadge from '#lib/LigCornerBadge.svelte';
     import ThemeSwitch from '#lib/ThemeSwitch.svelte';
 
     let { children }: { children: Snippet } = $props();
@@ -16,6 +17,10 @@
             <ThemeSwitch />
             <LangSelector uppercase />
         </div>
+
+        <footer class="public-footer">
+            <LigCornerBadge />
+        </footer>
     </div>
 </main>
 
@@ -46,7 +51,13 @@
         border: 1px solid var(--ui-outline);
         border-radius: var(--border-radius);
         background: var(--ui-surface);
+        box-shadow: var(--ui-card-shadow);
         overflow-wrap: anywhere;
+    }
+
+    .public-footer {
+        margin-top: 0.25rem;
+        text-align: center;
     }
 
     .public-page :global(.public-card) :global(h1),

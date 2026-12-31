@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Providers</title>
+    <title>Themis Providers</title>
 </svelte:head>
 
 <Providers />

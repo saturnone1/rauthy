@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Events</title>
+    <title>Themis Events</title>
 </svelte:head>
 
 <EventsArchive />

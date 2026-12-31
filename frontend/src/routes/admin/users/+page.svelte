@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Users</title>
+    <title>Themis Users</title>
 </svelte:head>
 
 <Users />

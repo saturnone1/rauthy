@@ -5,6 +5,7 @@
     import LangSelector from '#lib/LangSelector.svelte';
     import { page } from '$app/state';
     import IconInfo from '#icons/IconInfo.svelte';
+    import LigCornerBadge from '#lib/LigCornerBadge.svelte';
     import RauthyLogo from '#lib/RauthyLogo.svelte';
     import NavLink from '#lib/nav/NavLink.svelte';
     import AccountActions from '#lib/account/AccountActions.svelte';
@@ -59,7 +60,7 @@
                 <div class="logo">
                     <RauthyLogo width="2rem" />
                     {#if !compact}<strong class="brand-name"
-                            >Rauthy<span>{ta.common.administration}</span></strong
+                            >THEMIS<span>{ta.common.administration}</span></strong
                         >{/if}
                     <div class="admin-drawer-close">
                         <Button
@@ -200,6 +201,9 @@
                 >
                     <ThemeSwitch /><LangSelector openTop borderless uppercase />
                 </div>
+                <div class="sidebar-attribution">
+                    <LigCornerBadge {compact} stacked />
+                </div>
             </div>
         {/if}
     </div>
@@ -316,19 +320,21 @@
         padding: 0 14px;
     }
     .brand-name {
-        font-size: 20px;
-        font-weight: 650;
-        letter-spacing: -0.04em;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         color: var(--ui-text);
-        line-height: 24px;
+        line-height: 20px;
     }
     .brand-name :global(span) {
         display: block;
+        font-family: var(--font-sans);
         font-size: 11px;
         font-weight: 400;
         letter-spacing: 0.02em;
         color: var(--ui-muted);
-        line-height: 18px;
+        line-height: 16px;
     }
     #mainNav .menu {
         gap: 3px;
@@ -486,5 +492,11 @@
         right: 0;
         top: 50%;
         transform: translateY(-50%);
+    }
+    .sidebar-attribution {
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid var(--ui-outline);
+        padding: 0.375rem 0.25rem 0.125rem;
     }
 </style>

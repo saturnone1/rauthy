@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Blacklist</title>
+    <title>Themis Blacklist</title>
 </svelte:head>
 
 <Blacklist />

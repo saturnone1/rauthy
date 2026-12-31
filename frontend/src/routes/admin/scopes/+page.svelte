@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Scopes</title>
+    <title>Themis Scopes</title>
 </svelte:head>
 
 <Scopes />

@@ -45,7 +45,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Admin</title>
+    <title>Themis Admin</title>
 </svelte:head>
 
 {#await i18nReady}

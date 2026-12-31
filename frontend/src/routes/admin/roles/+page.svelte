@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Roles</title>
+    <title>Themis Roles</title>
 </svelte:head>
 
 <Roles />

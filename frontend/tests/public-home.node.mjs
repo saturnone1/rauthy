@@ -37,7 +37,7 @@ for (const showOptionalLinks of [true, false]) {
 
         const page = await context.newPage();
         await page.goto(`http://localhost${documentPath}`);
-        const navigation = page.getByRole('navigation', { name: 'Rauthy' });
+        const navigation = page.getByRole('navigation', { name: 'THEMIS' });
         await expect(page.getByRole('button', { name: /Change Theme/ })).toBeVisible();
         await expect(navigation.getByRole('link', { name: 'Account' })).toHaveAttribute(
             'href',

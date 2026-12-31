@@ -1245,7 +1245,7 @@ test.describe('client branding', () => {
         const logoFile = { name: 'logo.png', mimeType: 'image/png', buffer: png };
 
         // no own logo yet: the preview falls back to the default logo
-        await expect(preview(page).getByRole('img', { name: 'Rauthy Logo' })).toBeVisible();
+        await expect(preview(page).getByRole('img', { name: 'Themis Logo' })).toBeVisible();
 
         const up = page.waitForResponse(
             r => r.request().method() === 'PUT' && r.url().includes(`/clients/${id}/logo`),
@@ -1285,7 +1285,7 @@ test.describe('client branding', () => {
             .getByRole('button', { name: 'Delete · Logo' })
             .click();
         expect((await delLogo).status()).toBeLessThan(400);
-        await expect(preview(page).getByRole('img', { name: 'Rauthy Logo' })).toBeVisible();
+        await expect(preview(page).getByRole('img', { name: 'Themis Logo' })).toBeVisible();
 
         const delFav = page.waitForResponse(
             r => r.request().method() === 'DELETE' && r.url().includes(`/clients/${id}/favicon`),

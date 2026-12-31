@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy · {ta.common.about}</title>
+    <title>Themis · {ta.common.about}</title>
 </svelte:head>
 
 <Documentation />

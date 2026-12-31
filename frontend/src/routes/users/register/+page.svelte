@@ -59,7 +59,7 @@
     let redirectUri = useParam('redirect_uri');
     let providers: AuthProviderTemplate[] = $state([]);
     // the name of the `rauthy` client, which a provider sign-up asks the consent for
-    let clientName = $state('Rauthy');
+    let clientName = $state('Themis');
     // `hide_login` providers are never rendered on this page
     let visibleProviders = $derived(providers.filter(p => !p.hide_login));
 

@@ -3,6 +3,7 @@
     import { initLang } from '#state/language.svelte.ts';
     import { initI18n } from '#state/i18n.svelte.ts';
 
+    import '../css/fonts.css';
     import '../css/global.css';
 
     initLang();
@@ -50,7 +51,7 @@
             <h1>Cookies disabled</h1>
             <p>
                 You need to enable Cookies.<br />
-                Without them, a safe interaction with Rauthy is not possible.
+                Without them, a safe interaction with Themis is not possible.
             </p>
         </div>
     {/if}

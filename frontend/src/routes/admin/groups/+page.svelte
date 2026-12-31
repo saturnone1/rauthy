@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Groups</title>
+    <title>Themis Groups</title>
 </svelte:head>
 
 <Groups />

@@ -122,7 +122,7 @@
             config: ta.nav.config,
             docs: ta.common.about,
         };
-        return labels[section] || 'Rauthy';
+        return labels[section] || 'Themis';
     });
 </script>
 
@@ -165,7 +165,7 @@
                         ><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg
                     >
                 </Button>
-                <span>Rauthy</span><span aria-hidden="true">/</span>
+                <span class="brand-crumb">THEMIS</span><span aria-hidden="true">/</span>
                 <h1>{sectionTitle}</h1>
             </div>
             {#if eventsAvailable.current}
@@ -206,7 +206,7 @@
         display: flex;
         width: 100%;
         height: 100dvh;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: var(--font-sans);
         font-size: 0.875rem;
         line-height: 1.5;
         color: var(--ui-muted);
@@ -233,6 +233,12 @@
     .admin-location > span {
         font-size: 12px;
         color: var(--ui-muted);
+    }
+    .admin-location > .brand-crumb {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--ui-primary);
     }
     .admin-header h1 {
         font-size: 15px;
@@ -292,7 +298,7 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: #0006;
+        background: var(--ui-backdrop);
         border: 0;
         padding: 0;
         width: 100%;

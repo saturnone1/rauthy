@@ -126,7 +126,7 @@ test('long Markdown scrolls inside the editor in both modes', async ({ page }) =
 
 test('client tabs keep their width and list S256 first', async ({ page }) => {
     await page.goto('/auth/v1/admin/clients?cid=rauthy');
-    const header = page.getByRole('heading', { name: 'Rauthy', exact: true });
+    const header = page.getByRole('heading', { name: 'THEMIS', exact: true });
     await expect(header).toBeVisible();
     const detail = page.locator('.admin-detail');
     await tab(page, 'Tokens').click();

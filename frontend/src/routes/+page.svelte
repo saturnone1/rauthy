@@ -42,7 +42,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Home</title>
+    <title>Themis Home</title>
 </svelte:head>
 
 <Template id={TPL_ADMIN_BUTTON_HIDE} bind:value={hideAdminButton} />
@@ -58,7 +58,7 @@
         <div class="menu">
             <header>
                 <div aria-hidden="true"><RauthyLogo width="3.5rem" /></div>
-                <h1 id="rauthy-heading">Rauthy</h1>
+                <h1 id="rauthy-heading" class="brand-wordmark">THEMIS</h1>
             </header>
 
             <nav aria-labelledby="rauthy-heading">
@@ -121,6 +121,13 @@
         display: grid;
         justify-items: center;
         gap: 0.5rem;
+    }
+
+    .brand-wordmark {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ui-primary);
     }
 
     nav {

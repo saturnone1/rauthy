@@ -177,13 +177,13 @@ export function arrBufToBase64UrlSafe(buffer: ArrayBuffer) {
 export function eventColor(level: EventLevel) {
     switch (level) {
         case 'info':
-            return 'rgba(52,255,109,0.7)';
+            return 'var(--ui-success)';
         case 'notice':
-            return 'rgba(51,69,255,0.7)';
+            return 'var(--ui-info)';
         case 'warning':
-            return 'rgba(255,211,51,0.7)';
+            return 'var(--ui-warning)';
         case 'critical':
-            return 'rgba(255,46,46,0.7)';
+            return 'var(--ui-danger)';
     }
 }
 

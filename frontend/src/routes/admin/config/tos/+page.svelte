@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Terms of Service</title>
+    <title>Themis Terms of Service</title>
 </svelte:head>
 
 <ToS />

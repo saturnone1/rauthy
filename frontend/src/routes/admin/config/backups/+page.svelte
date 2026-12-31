@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Backups</title>
+    <title>Themis Backups</title>
 </svelte:head>
 
 <Backups />

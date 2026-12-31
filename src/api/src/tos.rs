@@ -119,8 +119,8 @@ pub async fn get_tos_latest(
     <meta charset="UTF-8">
     <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rauthy ToS</title>
-    <link rel="icon" href="/auth/v1/assets/rauthy_light.svg" />
+    <title>Themis ToS</title>
+    <link rel="icon" type="image/svg+xml" href="/auth/v1/brand/themis/themis-icon.svg" />
     <link rel="stylesheet" href="/auth/v1/theme/rauthy/{theme_ts}" />
 </head>
 <body>{div}</body>

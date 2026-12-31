@@ -10,7 +10,7 @@ const LINKS = [
 test.describe('docs', () => {
     test('renders every section with its links @mobile', async ({ page }) => {
         await page.goto('/auth/v1/admin/docs');
-        await expect(page).toHaveTitle('Rauthy · About');
+        await expect(page).toHaveTitle('Themis · About');
         const main = page.getByRole('main');
         await expect(main.getByRole('heading', { name: 'About', level: 2 })).toBeVisible();
         await expect(main.getByRole('heading', { name: 'Docs', level: 3 })).toBeVisible();

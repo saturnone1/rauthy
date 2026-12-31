@@ -53,7 +53,7 @@ for (const logo of ['default', 'custom', 'unavailable']) {
         const page = await context.newPage();
         await page.goto(`http://localhost${documentPath}`);
         const brand = page.getByRole('img', {
-            name: logo === 'custom' ? 'Client Logo' : 'Rauthy Logo',
+            name: logo === 'custom' ? 'Client Logo' : 'Themis Logo',
         });
         await expect(brand).toBeVisible();
         await expect(brand).toHaveJSProperty('complete', true);

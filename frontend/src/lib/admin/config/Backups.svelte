@@ -202,7 +202,7 @@
 
         .meta-label {
             display: block;
-            font-family: system-ui, sans-serif;
+            font-family: var(--font-sans);
             font-size: 0.75rem;
         }
     }

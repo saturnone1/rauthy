@@ -29,12 +29,12 @@ async function openSubNav(page, link) {
 
 // Config sub pages: link name in the sub navigation, path and something only that page shows.
 const PAGES = [
-    ['Password Policy', 'policy', 'Rauthy Password Policy'],
-    ['JWKS', 'jwks', 'Rauthy JWKS'],
-    ['Password Hashing', 'argon2', 'Rauthy Password Hashing'],
-    ['Encryption', 'encryption', 'Rauthy Encryption'],
-    ['Backups', 'backups', 'Rauthy Backups'],
-    ['ToS', 'tos', 'Rauthy Terms of Service'],
+    ['Password Policy', 'policy', 'Themis Password Policy'],
+    ['JWKS', 'jwks', 'Themis JWKS'],
+    ['Password Hashing', 'argon2', 'Themis Password Hashing'],
+    ['Encryption', 'encryption', 'Themis Encryption'],
+    ['Backups', 'backups', 'Themis Backups'],
+    ['ToS', 'tos', 'Themis Terms of Service'],
 ];
 /** @type {Record<string, (page: import('@playwright/test').Page) => import('@playwright/test').Locator>} */
 const MARKER = {

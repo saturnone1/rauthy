@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Password Hashing</title>
+    <title>Themis Password Hashing</title>
 </svelte:head>
 
 <Argon2Params />

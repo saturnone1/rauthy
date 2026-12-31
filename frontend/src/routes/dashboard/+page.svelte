@@ -22,7 +22,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Clients</title>
+    <title>Themis Clients</title>
 </svelte:head>
 
 <PublicPage>

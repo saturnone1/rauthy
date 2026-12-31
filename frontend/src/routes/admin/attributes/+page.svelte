@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Attributes</title>
+    <title>Themis Attributes</title>
 </svelte:head>
 
 <Attributes />

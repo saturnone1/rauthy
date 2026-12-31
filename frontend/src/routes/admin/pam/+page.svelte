@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy PAM</title>
+    <title>Themis PAM</title>
 </svelte:head>
 
 <PAM />

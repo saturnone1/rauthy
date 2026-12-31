@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy KV Store</title>
+    <title>Themis KV Store</title>
 </svelte:head>
 
 <KV />

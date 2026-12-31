@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Encryption</title>
+    <title>Themis Encryption</title>
 </svelte:head>
 
 <EncKeys />

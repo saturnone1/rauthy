@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy API Keys</title>
+    <title>Themis API Keys</title>
 </svelte:head>
 
 <ApiKeys />

@@ -281,14 +281,14 @@ We need the onclick listener here to make easy click-outside work.
         padding: 0;
         background: var(--ui-surface);
         max-width: calc(100dvw - 32px);
-        box-shadow: 0 18px 60px #0003;
+        box-shadow: var(--ui-card-shadow);
     }
     :global(.admin-shell) dialog:not(:global(.branding-preview *)) > :global(div) {
         padding: var(--dialog-padding, 32px);
         box-shadow: none;
     }
     :global(.admin-shell) dialog:not(:global(.branding-preview *))::backdrop {
-        background: #0006;
+        background: var(--ui-backdrop);
     }
     :global(.admin-shell) dialog:not(.expandable, :global(.branding-preview *)) .close {
         top: max(-20px, calc(4px - var(--dialog-padding, 32px)));

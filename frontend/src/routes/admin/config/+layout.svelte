@@ -22,7 +22,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Config</title>
+    <title>Themis Config</title>
 </svelte:head>
 
 <NavSub detail={!page.url.searchParams.has('list')} onBack={showList}>

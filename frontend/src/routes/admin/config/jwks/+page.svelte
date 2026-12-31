@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy JWKS</title>
+    <title>Themis JWKS</title>
 </svelte:head>
 
 <JWKs />

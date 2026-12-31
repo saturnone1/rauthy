@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Password Policy</title>
+    <title>Themis Password Policy</title>
 </svelte:head>
 
 <PasswordPolicy />

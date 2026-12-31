@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-    <title>Rauthy Sessions</title>
+    <title>Themis Sessions</title>
 </svelte:head>
 
 <Sessions />
