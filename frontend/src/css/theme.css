@@ -1,86 +1,62 @@
 /*
-This theme is not really used, but served from the backend instead.
-It just exists for easy testing stuff and making the IDE happy because
-of the CSS variables.
+Fallback & IDE reference for Themis (LIG Brand Book) theme CSS variables.
+In production, /auth/v1/theme/{client_id}/{theme_ts} serves the active theme from the backend.
 */
 
 body {
-    /*
-    Default colors
-    https://coolors.co/e8ebf7-010b14-ffa630-5448c8-bf3100
-    HSL values without hsl() wrapper
-    */
-    --text: 200 5% 37%;
-    --text-high: 200 15% 25%;
-    --bg: 34 25% 97%;
-    --bg-high: 34 20% 90%;
-    --action: 34 100% 40%;
-    --accent: 246 60% 53%;
-    --error: 15 100% 37%;
+    /* LIG Light Palette — HSL values without hsl() wrapper */
+    --text: 216 26% 30%;
+    --text-high: 216 45% 16%;
+    --bg: 216 33% 100%;
+    --bg-high: 214 24% 92%;
+    --action: 218 97% 28%;
+    --accent: 214 100% 21%;
+    --error: 351 49% 42%;
 
-    /*
-    Specific colors must work on their own
-    */
-    --btn-text: white;
-    --theme-sun: hsla(var(--action) / 0.7);
-    --theme-moon: hsla(var(--accent) / 0.85);
+    /* Specific colors */
+    --btn-text: #ffffff;
+    --theme-sun: hsla(var(--action) / 0.85);
+    --theme-moon: hsla(var(--accent) / 0.9);
 
-    /*
-    Other variables that only need to be declared once
-    */
-    --border-radius: 5px;
+    --border-radius: 6px;
 }
 
-/*
-Dark theme colors
-Wrapped inside media query to not overwrite when dark mode is default anyway.
-Must be the same as in @media (prefers-color-scheme: dark) -> body
-*/
 @media (prefers-color-scheme: light) {
     .theme-dark {
-        --text: 34 5% 75%;
-        --text-high: 34 7% 90%;
-        --bg: 200 40% 6%;
-        --bg-high: 200 20% 17%;
-        --action: 34 100% 59%;
+        --text: 215 24% 78%;
+        --text-high: 222 100% 97%;
+        --bg: 215 41% 11%;
+        --bg-high: 215 37% 17%;
+        --action: 213 72% 80%;
+        --accent: 212 58% 70%;
+        --error: 351 68% 67%;
         --btn-text: hsl(var(--bg));
     }
 }
 
-/* Styles for users who prefer dark mode at the OS level */
 @media (prefers-color-scheme: dark) {
-    /* defaults to dark theme */
     body {
-        /*
-        Default colors
-        HSL values without hsl() wrapper
-        */
-        --text: 34 5% 75%;
-        --text-high: 34 7% 90%;
-        --bg: 200 40% 6%;
-        --bg-high: 200 20% 17%;
-        --action: 34 100% 59%;
-        --accent: 246 60% 53%;
-        --error: 15 100% 37%;
+        --text: 215 24% 78%;
+        --text-high: 222 100% 97%;
+        --bg: 215 41% 11%;
+        --bg-high: 215 37% 17%;
+        --action: 213 72% 80%;
+        --accent: 212 58% 70%;
+        --error: 351 68% 67%;
 
-        /*
-        Specific colors must work on their own
-        */
         --btn-text: hsl(var(--bg));
-        --theme-sun: hsla(var(--action) / 0.7);
-        --theme-moon: hsla(var(--accent) / 0.85);
+        --theme-sun: hsla(var(--action) / 0.85);
+        --theme-moon: hsla(var(--accent) / 0.9);
     }
 
-    /*
-    Override dark mode with light mode styles if the user decides to swap
-    Must be the same as in body (non prefers-color-scheme: dark)
-    */
     .theme-light {
-        --text: 200 5% 37%;
-        --text-high: 200 15% 25%;
-        --bg: 34 25% 97%;
-        --bg-high: 34 20% 90%;
-        --action: 34 100% 40%;
-        --btn-text: white;
+        --text: 216 26% 30%;
+        --text-high: 216 45% 16%;
+        --bg: 216 33% 100%;
+        --bg-high: 214 24% 92%;
+        --action: 218 97% 28%;
+        --accent: 214 100% 21%;
+        --error: 351 49% 42%;
+        --btn-text: #ffffff;
     }
 }

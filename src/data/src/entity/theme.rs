@@ -85,7 +85,7 @@ impl Default for ThemeCssFull {
             version: 1,
             light: ThemeCss::default_light(),
             dark: ThemeCss::default_dark(),
-            border_radius: "5px".to_string(),
+            border_radius: "6px".to_string(),
         }
     }
 }
@@ -469,31 +469,31 @@ impl ThemeCss {
 
     pub(crate) fn default_dark() -> Self {
         Self {
-            text: [34, 5, 75],
-            text_high: [34, 7, 90],
-            bg: [200, 40, 6],
-            bg_high: [200, 20, 17],
-            action: [34, 100, 59],
-            accent: [265, 100, 53],
-            error: [15, 100, 37],
+            text: [215, 24, 78],
+            text_high: [222, 100, 97],
+            bg: [215, 41, 11],
+            bg_high: [215, 37, 17],
+            action: [213, 72, 80],
+            accent: [212, 58, 70],
+            error: [351, 68, 67],
             btn_text: "hsl(var(--bg))".to_string(),
-            theme_sun: "hsla(var(--action) / .7)".to_string(),
-            theme_moon: "hsla(var(--accent) / .85)".to_string(),
+            theme_sun: "hsla(var(--action) / .85)".to_string(),
+            theme_moon: "hsla(var(--accent) / .9)".to_string(),
         }
     }
 
     pub(crate) fn default_light() -> Self {
         Self {
-            text: [200, 5, 37],
-            text_high: [200, 15, 25],
-            bg: [34, 25, 97],
-            bg_high: [34, 20, 90],
-            action: [34, 100, 40],
-            accent: [265, 100, 53],
-            error: [15, 100, 37],
-            btn_text: "white".to_string(),
-            theme_sun: "hsla(var(--action) / .7)".to_string(),
-            theme_moon: "hsla(var(--accent) / .85)".to_string(),
+            text: [216, 26, 30],
+            text_high: [216, 45, 16],
+            bg: [216, 33, 100],
+            bg_high: [214, 24, 92],
+            action: [218, 97, 28],
+            accent: [214, 100, 21],
+            error: [351, 49, 42],
+            btn_text: "#ffffff".to_string(),
+            theme_sun: "hsla(var(--action) / .85)".to_string(),
+            theme_moon: "hsla(var(--accent) / .9)".to_string(),
         }
     }
 }
