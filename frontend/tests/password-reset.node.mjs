@@ -46,7 +46,7 @@ for (const logo of ['default', 'custom', 'unavailable']) {
                     customLogoRequests.push(url.search);
                     return logo === 'custom' ? { path: svg } : { status: 404 };
                 }
-                if (url.pathname.startsWith('/auth/v1/assets/rauthy_')) return { path: svg };
+                if (url.pathname.startsWith('/auth/v1/brand/themis/themis-')) return { path: svg };
             },
         });
 

@@ -11,18 +11,18 @@ pillar housing a geometric **keyhole** (authentication, access control, key cust
 
 ## Color Specification (LIG Brand Book Palette)
 
-| Role | Light | Dark | Notes |
-| --- | --- | --- | --- |
-| Innovative Blue (Brand / Tile) | `#002F6D` | `#002F6D` | Primary corporate navy |
-| Action / Accent | `#02348B` | `#A9C9F1` | Primary CTA, focus, active state |
-| Canvas Background | `#F5F7FA` | `#101926` | Page canvas |
-| Card Surface | `#FFFFFF` | `#192536` | Elevated card / workspace |
-| Body Text | `#17263D` | `#F2F6FF` | High-contrast body copy |
-| Futuristic Gray / Border | `#D0D3D4` | `#2E415C` | Hairlines and subtle chrome |
-| Success | `#22634F` | `#52B794` | Positive / info state |
-| Warning | `#805317` | `#E0A64B` | Caution state |
-| Destructive / Error | `#A13747` | `#E57384` | Error / critical state |
-| Info | `#335D86` | `#7BAAD6` | Informational notice |
+| Role                           | Light     | Dark      | Notes                            |
+| ------------------------------ | --------- | --------- | -------------------------------- |
+| Innovative Blue (Brand / Tile) | `#002F6D` | `#002F6D` | Primary corporate navy           |
+| Action / Accent                | `#02348B` | `#A9C9F1` | Primary CTA, focus, active state |
+| Canvas Background              | `#F5F7FA` | `#101926` | Page canvas                      |
+| Card Surface                   | `#FFFFFF` | `#192536` | Elevated card / workspace        |
+| Body Text                      | `#17263D` | `#F2F6FF` | High-contrast body copy          |
+| Futuristic Gray / Border       | `#D0D3D4` | `#2E415C` | Hairlines and subtle chrome      |
+| Success                        | `#22634F` | `#52B794` | Positive / info state            |
+| Warning                        | `#805317` | `#E0A64B` | Caution state                    |
+| Destructive / Error            | `#A13747` | `#E57384` | Error / critical state           |
+| Info                           | `#335D86` | `#7BAAD6` | Informational notice             |
 
 ## Asset Inventory
 
