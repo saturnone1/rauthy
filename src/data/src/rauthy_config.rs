@@ -23,13 +23,13 @@ use rauthy_common::logging::LogLevelAccess;
 use rauthy_common::regex::{RE_LINUX_USERNAME, RE_PREFERRED_USERNAME, RE_RESOURCE};
 use rauthy_common::time_zones::find_time_zone;
 use rauthy_common::utils::{base64_encode, get_rand};
-use rauthy_error::{ErrorResponse, ErrorResponseType};
+use rauthy_error::Error;
 use regex::Regex;
 use serde::Serialize;
 use spow::pow::Pow;
 use std::borrow::Cow;
 use std::collections::{BTreeMap, HashSet, btree_map};
-use std::error::Error;
+use std::error::Error as StdError;
 use std::fmt::{Display, Formatter};
 use std::ops::{Add, Sub};
 use std::path::PathBuf;
@@ -109,7 +109,7 @@ impl RauthyConfig {
         tx_email: mpsc::Sender<(EMail, EMailCallback)>,
         tx_events: flume::Sender<Event>,
         tx_events_router: flume::Sender<EventRouterMsg>,
-    ) -> Result<(Self, hiqlite::NodeConfig), Box<dyn Error>> {
+    ) -> Result<(Self, hiqlite::NodeConfig), Box<dyn StdError>> {
         let (vars, node_config) = Box::pin(Vars::load(&path_config, path_secrets)).await;
         vars.validate();
         if let Err(err) = node_config.is_valid() {
@@ -750,6 +750,9 @@ impl Default for Vars {
                 digest_len_default: 512,
                 email: VarsOtpEmail {
                     enable: true,
+                },
+                time: VarsOtpTime {
+                    enable: false,
                 },
             },
             ldap: VarsLdap {
@@ -2529,7 +2532,7 @@ impl Vars {
             "allowed_scopes",
             "DYN_CLIENT_ALLOWED_SCOPES",
         ) {
-            self.dynamic_clients.allowed_scopes = v.into_iter().map(Cow::from).collect::<Vec<_>>();
+            self.dynamic_clients.allowed_scopes = trimmed_scopes(v);
         }
         if let Some(v) = t_str_vec(
             &mut table,
@@ -2537,7 +2540,7 @@ impl Vars {
             "default_scopes",
             "DYN_CLIENT_DEFAULT_SCOPES",
         ) {
-            self.dynamic_clients.default_scopes = v.into_iter().map(Cow::from).collect::<Vec<_>>();
+            self.dynamic_clients.default_scopes = trimmed_scopes(v);
         }
         if let Some(v) = t_str(
             &mut table,
@@ -3731,8 +3734,21 @@ impl Vars {
             self.otp.email.enable = v;
         }
 
+        let mut table_time = t_table(&mut table, "time");
+        if let Some(v) = t_bool(&mut table_time, "otp.time", "enable", "OTP_TIME_ENABLE") {
+            self.otp.time.enable = v;
+        }
+
+        if !self.otp.enable {
+            self.otp.email.enable = false;
+            self.otp.time.enable = false;
+        } else if !self.otp.email.enable && !self.otp.time.enable {
+            panic!("otp.enable requires at least one of: otp.email.enable, otp.time.enable");
+        }
+
         check_table_empty(&table, "otp");
         check_table_empty(&table_email, "otp.email");
+        check_table_empty(&table_time, "otp.time");
     }
 
     fn parse_http_client(&mut self, table: &mut toml::Table) {
@@ -6074,10 +6090,16 @@ pub struct VarsOtp {
     pub renew_exp: Duration,
     pub digest_len_default: u16,
     pub email: VarsOtpEmail,
+    pub time: VarsOtpTime,
 }
 
 #[derive(Debug)]
 pub struct VarsOtpEmail {
+    pub enable: bool,
+}
+
+#[derive(Debug)]
+pub struct VarsOtpTime {
     pub enable: bool,
 }
 
@@ -6244,16 +6266,13 @@ pub struct VarsUserRegistration {
 }
 
 impl VarsUserRegistration {
-    pub fn validate_email_domain(&self, email: &str) -> Result<(), ErrorResponse> {
+    pub fn validate_email_domain(&self, email: &str) -> Result<(), Error> {
         if self.domain_restriction.is_empty() && self.domain_blacklist.is_empty() {
             return Ok(());
         }
 
         let Some((_, domain)) = email.rsplit_once('@') else {
-            return Err(ErrorResponse::new(
-                ErrorResponseType::BadRequest,
-                "Invalid E-Mail address",
-            ));
+            return Err(Error::bad_request("Invalid E-Mail address"));
         };
 
         if !self.domain_restriction.is_empty() {
@@ -6270,40 +6289,32 @@ impl VarsUserRegistration {
                     .map(|d| format!("@{d}"))
                     .collect::<Vec<_>>()
                     .join(", ");
-                return Err(ErrorResponse::new(
-                    ErrorResponseType::BadRequest,
-                    format!("Domains are restricted to '{restricted}'"),
-                ));
+                return Err(Error::bad_request(format!(
+                    "Domains are restricted to '{restricted}'"
+                )));
             }
         } else if self
             .domain_blacklist
             .iter()
             .any(|blacklisted| domain.eq_ignore_ascii_case(blacklisted))
         {
-            return Err(ErrorResponse::new(
-                ErrorResponseType::BadRequest,
-                "Domain is blacklisted",
-            ));
+            return Err(Error::bad_request("Domain is blacklisted"));
         }
 
         Ok(())
     }
 
-    pub fn validate_email_name(&self, email: &str) -> Result<(), ErrorResponse> {
+    pub fn validate_email_name(&self, email: &str) -> Result<(), Error> {
         if !self.reject_plus_subaddressing && self.reserved_names.is_empty() {
             return Ok(());
         }
 
         let Some((local, _)) = email.split_once('@') else {
-            return Err(ErrorResponse::new(
-                ErrorResponseType::BadRequest,
-                "Invalid E-Mail address",
-            ));
+            return Err(Error::bad_request("Invalid E-Mail address"));
         };
 
         if self.reject_plus_subaddressing && local.contains('+') {
-            return Err(ErrorResponse::new(
-                ErrorResponseType::BadRequest,
+            return Err(Error::bad_request(
                 "Subaddressed E-Mail addresses are not allowed",
             ));
         }
@@ -6311,10 +6322,9 @@ impl VarsUserRegistration {
         let local = local.to_lowercase();
         for reserved in &self.reserved_names {
             if local == *reserved {
-                return Err(ErrorResponse::new(
-                    ErrorResponseType::NotAccepted,
-                    format!("The E-Mail address '{local}' is reserved"),
-                ));
+                return Err(Error::not_accepted(format!(
+                    "The E-Mail address '{local}' is reserved"
+                )));
             }
         }
 
